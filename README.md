@@ -17,7 +17,7 @@ to produce the `signature` you would feed into the platform's
 4. **Verify locally** — recovers the signer with `ethers.verifyMessage` and checks
    it matches the connected account.
 
-## Run
+## Run locally
 
 ```bash
 cd wallet-sign-tester
@@ -26,6 +26,18 @@ npm run dev
 ```
 
 Open http://localhost:5180 in a browser with the MetaMask extension installed.
+
+## Docker (Dokploy)
+
+Build for **linux/amd64** (Dokploy server architecture):
+
+```bash
+docker buildx build --platform linux/amd64 -t lastskywalkerer/wallet-sign-tester:latest --push .
+```
+
+Deploy script: `docs/dokploy/scripts/deploy-wallet-sign-tester.sh`
+
+Live URL: http://wallet-sign-tester.blockchain-core-group.com/
 
 ## Notes
 
